@@ -124,7 +124,7 @@ public class AccountService implements IAccountsService {
 		public CustomerDto getCustomerByEmail(String email) {
 			// TODO Auto-generated method stub
 			Customer customer= customerRepository.findByEmail(email)
-					.orElseThrow(()->new CustomerNotFoundException("Customer not Exist With this email"));
+					.orElseThrow(()->new CustomerNotFoundException("Customer does not exist with this email"));
 			 return CustomerMapper.mapToCustomerDto(customer, new CustomerDto());
 		}
 
