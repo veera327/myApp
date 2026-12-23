@@ -6,10 +6,10 @@ spring:
     name: account-service
 
   datasource:
-    url: jdbc:mysql://localhost:3306/bankdb
+    url: ${DB_URL:jdbc:mysql://localhost:3306/bankdb}
     driver-class-name: com.mysql.cj.jdbc.Driver
-    username: root
-    password: root
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
 
   jpa:
     database-platform: org.hibernate.dialect.MySQLDialect

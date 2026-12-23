@@ -26,10 +26,11 @@ public class SecurityConfig {
 	        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
 		 http.authorizeHttpRequests(
 				 auth->auth.requestMatchers(
-						 "/api/register",
+						 "/api/Accountregister",
 		                 "/api/loginnetBanking",
 		                 "/api/createnetbanking",
-		                 "/api/accounts/**")
+		                 "/api/accounts/**",
+		                 "/api/balance")
 				 .permitAll()
 				 .anyRequest()
 		         .authenticated());
