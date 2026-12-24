@@ -1,0 +1,41 @@
+pipeline {
+
+    agent any
+
+    stages {
+
+        stage('Build') {
+            steps {
+                dir('accounts') {
+                    withCredentials([usernamePassword(
+                        credentialsId: 'mysql-db-credentials',
+                        usernameVariable: 'DB_USERNAME',
+                        passwordVariable: 'DB_PASSWORD'
+                    )]) {
+
+                        withEnv([
+                            'DB_URL=jdbc:mysql://host.docker.internal:3306/bankdb'
+                        ]) {
+                            sh 'chmod +x mvnw'
+                            sh './mvnw clean package'
+                        }
+                    }
+                }
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'JUnit tests executed during Maven package'
+            }
+        }
+
+    }
+
+    post {
+        always {
+            junit 'accounts/target/surefire-reports/*.xml'
+        }
+    }
+
+}
