@@ -122,7 +122,7 @@ public class AccountsController {
 	
 	@GetMapping("/balance")
 	public String balance() {
-	    return "Balance = ₹50000";
+	    return "Your Account is Balance = ₹50000";
 	}
 	
 	@PostMapping("/loginnetBanking")
