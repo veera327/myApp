@@ -122,9 +122,8 @@ public class AccountsController {
 	
 	@GetMapping("/balance")
 	public String balance() {
-	    return "Your Account is Balance = ₹50000";
-	}
-	
+		return "CI/CD Deployment Successful! Balance = ₹50000";
+		}
 	@PostMapping("/loginnetBanking")
 	public String postMethodName(@RequestBody LoginDto dto) {
 		//TODO: process POST request
