@@ -1,3 +1,4 @@
+
 pipeline {
 
     agent any
@@ -12,7 +13,6 @@ pipeline {
                         usernameVariable: 'DB_USERNAME',
                         passwordVariable: 'DB_PASSWORD'
                     )]) {
-
                         withEnv([
                             'DB_URL=jdbc:mysql://host.docker.internal:3306/bankdb'
                         ]) {
@@ -30,6 +30,39 @@ pipeline {
             }
         }
 
+        stage('Build Docker Image') {
+            steps {
+                dir('accounts') {
+                    sh 'docker build -t account-service:latest .'
+                }
+            }
+        }
+
+        stage('Deploy') {
+            when {
+                branch 'master'
+            }
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'mysql-db-credentials',
+                    usernameVariable: 'DB_USERNAME',
+                    passwordVariable: 'DB_PASSWORD'
+                )]) {
+                    sh '''
+                        docker rm -f account-container || true
+
+                        docker run -d \
+                          --name account-container \
+                          --restart unless-stopped \
+                          -p 9090:8080 \
+                          -e DB_URL=jdbc:mysql://host.docker.internal:3306/bankdb \
+                          -e DB_USERNAME="$DB_USERNAME" \
+                          -e DB_PASSWORD="$DB_PASSWORD" \
+                          account-service:latest
+                    '''
+                }
+            }
+        }
     }
 
     post {
@@ -37,5 +70,4 @@ pipeline {
             junit 'accounts/target/surefire-reports/*.xml'
         }
     }
-
 }
